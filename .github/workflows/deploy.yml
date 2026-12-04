@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - "Anton_Sitnikov_GitHub_Ready.zip"
+      - "Anton_Sitnikov_CV_English.pdf"
+      - "Anton_Sitnikov_CV_Russian.pdf"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
@@ -33,6 +35,11 @@ jobs:
           with zipfile.ZipFile("Anton_Sitnikov_GitHub_Ready.zip") as archive:
               archive.extractall("_site")
           PY
+
+      - name: Replace CV downloads with latest versions
+        run: |
+          cp Anton_Sitnikov_CV_English.pdf _site/Anton_Sitnikov_CV_English.pdf
+          cp Anton_Sitnikov_CV_Russian.pdf _site/Anton_Sitnikov_CV_Russian.pdf
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
